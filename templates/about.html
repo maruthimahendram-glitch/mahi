@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}About Me - Mahendra Maruthi's Portfolio{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>About Me</h1>
+        <p class="breadcrumb">Home > About</p>
+    </div>
+</div>
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>Who Am I?</h2>
+                <p>{{ summary }}</p>
+                
+                <h3>My Journey</h3>
+                <p>I am currently pursuing my B.Tech in Computer Science & Engineering with a specialization in Artificial Intelligence and Machine Learning. I have a passion for technology and problem-solving, and I'm eager to apply my skills in real-world projects.</p>
+                
+                <h3>What I Do</h3>
+                <ul class="about-list">
+                    <li>Develop software applications using programming languages like Java, C, and Python</li>
+                    <li>Build web interfaces with HTML and CSS</li>
+                    <li>Work with databases using SQL</li>
+                    <li>Apply machine learning techniques for data analysis and prediction</li>
+                    <li>Collaborate on team projects and manage timelines effectively</li>
+                </ul>
+            </div>
+            
+            <div class="about-sidebar">
+                <div class="info-box">
+                    <h3>Quick Facts</h3>
+                    <ul>
+                        <li><strong>College ID:</strong> 22C61A6613</li>
+                        <li><strong>Location:</strong> Hyderabad, Telangana, India</li>
+                        <li><strong>Education:</strong> B.Tech CSE (AI & ML)</li>
+                        <li><strong>CGPA:</strong> 8.41</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h3>Education</h3>
+                    {% for edu in education %}
+                    <p><strong>{{ edu.degree }}</strong><br>
+                    {{ edu.institution }}, {{ edu.grade }}<br>
+                    {{ edu.year }}</p>
+                    {% if not loop.last %}<hr>{% endif %}
+                    {% endfor %}
+                </div>
+                
+                <div class="info-box">
+                    <h3>Achievements</h3>
+                    <ul>
+                        {% for achievement in achievements %}
+                        <li>{{ achievement }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <div class="info-box">
+                    <h3>Additional Information</h3>
+                    <ul>
+                        {% for key, value in additional_info.items() %}
+                        <li><strong>{{ key }}:</strong> {{ value }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="values-section">
+    <div class="container">
+        <h2 class="section-title">My Interests & Soft Skills</h2>
+        <div class="values-grid">
+            {% for interest in interests %}
+            <div class="value-card">
+                <h3>{{ interest }}</h3>
+                <p>One of my hobbies that keeps me balanced and energized.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <h2 class="section-title" style="margin-top: 3rem;">Soft Skills</h2>
+        <div class="values-grid">
+            {% for skill_name, skill_desc in soft_skills.items() %}
+            <div class="value-card">
+                <h3>{{ skill_name }}</h3>
+                <p>{{ skill_desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
